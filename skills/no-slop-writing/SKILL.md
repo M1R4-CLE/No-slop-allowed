@@ -253,7 +253,9 @@ Review the complete proposed output, including headings and bullets:
 
 Never promise that text will evade AI detectors. No style pass can guarantee that.
 
-## Voice samples
+## Voice samples and privacy
+
+Warn users not to save passwords, authentication tokens, government identifiers, financial details, medical records, private messages, confidential work or school documents, or other sensitive personal information in the local voice-sample library. Explain that browser localStorage is not encrypted, remains in the current browser profile, and exported backups must be deleted separately. Use the dashboard's delete-all control when users want to clear all saved samples.
 
 Use only samples the user intentionally provides for voice matching. Observe sentence rhythm, contractions, vocabulary level, and slang frequency. Do not copy private details or factual content into unrelated writing. Cross-session samples must be exported from the local dashboard and supplied in chat; do not claim automatic access.
 
