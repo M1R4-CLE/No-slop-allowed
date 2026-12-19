@@ -1,6 +1,6 @@
 No Slop Allowed
 <p align="center">
- <img src=""No-slop-allowed\image\Screenshot 2026-12-19 232203.png"" alt="No Slop Allowed visual banner" width="100%">
+ <img src=""No-slop-allowed\image\No-Slop-Allowed v2.1"" alt="No Slop Allowed visual banner" width="100%">
 </p>Write naturally. Think clearly. Keep your own voice.
 <p align="center">
  <strong> Less robotic wording · Better writing · Honest feedback</strong>
