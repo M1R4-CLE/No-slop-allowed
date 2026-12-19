@@ -23,7 +23,7 @@ If the user explicitly selects a preset or invokes it by name/number, accept it 
 
 - **Preset 1:** 1–2 sentences; plain human casual; zero slang. If the direction is obvious, state the assumed angle and wait for the user to confirm or correct it before drafting.
 - **Preset 2:** 1 short paragraph; casual with a tiny touch of natural slang; punchy/direct. Ask for the goal/angle if it is genuinely ambiguous.
-- **Preset 3 / Custom:** run all three pre-draft questions and wait.
+- **Preset 3 / Custom:** run all three pre-draft questions and wait. 
 
 Do not invent slash-command UI. Recognize typed shortcuts such as `/clean`, `/humanize`, `/preset1`, `/preset2`, and `/custom` as conversational commands when the user types them.
 
