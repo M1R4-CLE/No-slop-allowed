@@ -2,9 +2,10 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "no-slop-allowed",
   "version": "0.2.2",
-  "description": "No Slop Allowed v2.2: writing, editing, analysis, 104 numbered conversational command modes, and local companion tools.",
+  "description": "A personal writing and analysis assistant with 104 numbered conversational command modes, candid feedback, file analysis, conversation recall, strict writing rules, and local companion tools.",
   "author": {
-    "name": "Mira"
+    "name": "Mira",
+    "email": "m1wrkldacc@gmail.com"
   },
   "extensions": {
     "com.openai": {
@@ -15,16 +16,13 @@
         "category": "Education & Research",
         "defaultPrompt": [
           "Help me write something. Start with the three-question pre-draft check.",
-          "Use /clean to remove AI-sounding language from this text.",
-          "Use /humanize to rewrite this text in a natural, human style.",
-          "Use /analyze-file to summarize and explain an uploaded document.",
-          "Use /feedback to give direct, honest feedback and correct my mistakes.",
-          "Use /command-info to list all available commands and examples."
+          "Use /clean to strip AI-sounding language from this text.",
+          "Analyze this document and follow No Slop Allowed's writing rules."
         ],
         "developerName": "Mira",
         "displayName": "No Slop Allowed",
-        "longDescription": "A practical writing assistant with a mandatory pre-draft check, strict vocabulary and phrasing restrictions, document analysis, direct feedback, and whole-draft quality reviews. Includes a local browser dashboard and Node.js linter for additional text checks.",
-        "shortDescription": "Direct writing and AI-style checks"
+        "longDescription": "A writing, editing, analysis, and learning assistant with numbered conversational command modes, candid feedback, thorough file analysis, cautious conversation recall, strict writing rules, and local companion tools.",
+        "shortDescription": "Writing, analysis, and command modes"
       }
     }
   },
@@ -32,14 +30,14 @@
     "writing",
     "editing",
     "humanize",
-    "proofreading",
+    "style",
     "document analysis",
-    "direct feedback",
-    "writing rules",
-    "AI-style detection",
-    "regex linter",
-    "voice samples",
+    "file analysis",
+    "feedback",
+    "conversation recall",
+    "proofreading",
+    "problem solving",
+    "slash commands",
     "writing dashboard"
-  ],
-  "skills": "./skills"
+  ]
 }
