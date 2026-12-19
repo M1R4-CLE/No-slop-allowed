@@ -1,0 +1,21 @@
+{
+  "interface": {
+    "capabilities": ["Chat"],
+    "category": "Education & Research",
+    "defaultPrompt": [
+      "Help me write something. Start with the three-question pre-draft check.",
+      "Use /clean to strip AI-sounding language from this text.",
+      "Analyze this document and follow No Slop Allowed's writing rules."
+    ],
+    "developerName": "Mira",
+    "displayName": "No Slop Allowed",
+    "longDescription": "A personal writing assistant with a mandatory pre-draft check, strict vocabulary and phrasing restrictions, whole-draft review, and a local companion dashboard. The dashboard includes regex-based checks and a browser-local voice-sample library.",
+    "shortDescription": "Plain, natural writing checks"
+  },
+  "name": "no-slop-allowed",
+  "version": "0.2.0",
+  "description": "A personal writing assistant with a mandatory pre-draft check, strict style rules, regex-based text checks, and a local voice-sample dashboard.",
+  "author": {"name": "Mira", "email": "m1wrkldacc@gmail.com"},
+  "keywords": ["writing", "editing", "humanize", "style", "document analysis", "proofreading", "regex linter", "voice samples", "writing dashboard"],
+  "skills": "./skills"
+}
