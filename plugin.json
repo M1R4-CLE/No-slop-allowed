@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "no-slop-allowed",
+  "version": "0.2.2",
+  "description": "A personal writing and analysis assistant with 104 numbered conversational command modes, candid feedback, file analysis, conversation recall, strict writing rules, and local companion tools.",
+  "author": {
+    "name": "Mira",
+    "email": "m1wrkldacc@gmail.com"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Chat"
+        ],
+        "category": "Education & Research",
+        "defaultPrompt": [
+          "Help me write something. Start with the three-question pre-draft check.",
+          "Use /clean to strip AI-sounding language from this text.",
+          "Analyze this document and follow No Slop Allowed's writing rules."
+        ],
+        "developerName": "Mira",
+        "displayName": "No Slop Allowed",
+        "longDescription": "A writing, editing, analysis, and learning assistant with numbered conversational command modes, candid feedback, thorough file analysis, cautious conversation recall, strict writing rules, and local companion tools.",
+        "shortDescription": "Writing, analysis, and command modes"
+      }
+    }
+  },
+  "keywords": [
+    "writing",
+    "editing",
+    "humanize",
+    "style",
+    "document analysis",
+    "file analysis",
+    "feedback",
+    "conversation recall",
+    "proofreading",
+    "problem solving",
+    "slash commands",
+    "writing dashboard"
+  ]
+}
