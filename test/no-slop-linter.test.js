@@ -111,3 +111,17 @@ test('the command catalog keeps /feedback as a compatibility alias, not a number
   assert.match(catalog, /\\| `\\/feedback` \\| Compatibility alias for `\\/feed-back`/);
   assert.doesNotMatch(catalog, /^### \\*\\*\\d+\\. \\*\\*`\\/feedback`/m);
 });
+
+test('plugin manifests and package metadata use one consistent version', () => {
+  const rootManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../plugin.json'), 'utf8'));
+  const toolsManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../tools/plugin.json'), 'utf8'));
+  const codexManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../.codex-plugin/plugin.json'), 'utf8'));
+  const packageMetadata = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+
+  assert.equal(rootManifest.name, 'no-slop-allowed');
+  assert.equal(toolsManifest.name, rootManifest.name);
+  assert.equal(codexManifest.name, rootManifest.name);
+  assert.equal(toolsManifest.version, rootManifest.version);
+  assert.equal(codexManifest.version, rootManifest.version);
+  assert.equal(packageMetadata.version, rootManifest.version);
+});
