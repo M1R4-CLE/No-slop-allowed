@@ -1,0 +1,98 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const {
+  BANNED,
+  countSentences,
+  countWords,
+  repeatedWords,
+  lint
+} = require('../tools/no-slop-linter');
+
+const CLI = path.resolve(__dirname, '../tools/no-slop-linter.js');
+
+test('the banned-word list is populated and contains unique entries', () => {
+  assert.ok(BANNED.length >= 40);
+  assert.equal(new Set(BANNED).size, BANNED.length);
+});
+
+test('counts words and sentences', () => {
+  assert.equal(countWords('First sentence. Second one!'), 4);
+  assert.equal(countSentences('Dr. Lee has 3.5 hours. Is that enough?'), 2);
+});
+
+test('counts paragraphs and characters in the report', () => {
+  const report = lint('A clear sentence.\n\nAnother clear sentence.');
+  assert.equal(report.summary.characters, 44);
+  assert.equal(report.summary.paragraphs, 2);
+  assert.equal(report.summary.sentences, 2);
+});
+
+test('finds banned wording without matching inside unrelated words', () => {
+  const report = lint('Delve into this topic. The delivery was late.');
+  const matches = report.findings.filter(item => item.type === 'banned wording');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].label, 'delve');
+  assert.equal(matches[0].line, 1);
+});
+
+test('detects configured rhetorical patterns and em dashes', () => {
+  const report = lint("It's not just a draft, it's a test — keep reviewing.");
+  const labels = report.findings.map(item => item.label);
+  assert.ok(labels.includes('not just X, it is Y'));
+  assert.ok(labels.includes('em dash'));
+});
+
+test('reports non-stop words repeated more than twice', () => {
+  assert.deepEqual(repeatedWords('Draft draft draft, then revise.'), [
+    { word: 'draft', count: 3 }
+  ]);
+});
+
+test('rejects non-string input', () => {
+  assert.throws(() => lint(null), {
+    name: 'TypeError',
+    message: 'lint(text) expects a string.'
+  });
+});
+
+test('CLI returns 0 and valid JSON for a clean draft', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'no-slop-test-'));
+  const file = path.join(dir, 'clean.txt');
+  try {
+    fs.writeFileSync(file, 'Clear wording helps readers understand the point.');
+    const result = spawnSync(process.execPath, [CLI, file], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.summary.issueCount, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CLI returns 1 when the draft contains a finding', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'no-slop-test-'));
+  const file = path.join(dir, 'flagged.txt');
+  try {
+    fs.writeFileSync(file, 'Delve into this topic.');
+    const result = spawnSync(process.execPath, [CLI, file], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.equal(JSON.parse(result.stdout).summary.issueCount, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CLI returns 2 when the input file is missing', () => {
+  const result = spawnSync(process.execPath, [CLI, '/definitely/missing/no-slop.txt'], {
+    encoding: 'utf8'
+  });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Cannot read/);
+});
