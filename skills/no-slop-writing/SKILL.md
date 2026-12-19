@@ -15,6 +15,147 @@ The 104 numbered command specifications in `COMMANDS.md` are the complete number
 
 The commands are conversational prompt shortcuts, not native ChatGPT composer autocomplete registrations. Do not claim that the plugin created native slash commands or platform-level command registrations.
 
+
+## Complete numbered command index
+
+The following index makes every numbered shortcut discoverable from the skill itself. Use `COMMANDS.md` for the full behavior, constraints, and examples. Recognize each command when it appears at the start of a user message; do not treat a command name as a claim of extra model capability.
+
+### Reasoning and focus
+
+- **1. `/ghost`**: Stealth Reasoning Mode.
+- **2. `/artifacts`**: Reveals Hidden Knowledge.
+- **3. `/godmode`**: Maximum Creativity and Precision.
+- **4. `/omniscient`**: Comprehensive Knowledge Mode.
+- **5. `/hyperbrain`**: Advanced Logical Processing.
+- **6. `/deepdive`**: Ultra-Detailed Explanation.
+- **7. `/clarity`**: Concise and Precise Output.
+- **8. `/focus`**: Distraction-Free Mode.
+- **9. `/laser`**: Pinpoint Accuracy Mode.
+- **10. `/insight`**: Deeper Insight Mode.
+
+### Creative styles
+
+- **11. `/imagine`**: Full Creative Expansion.
+- **12. `/surreal`**: Dreamlike Creativity Mode.
+- **13. `/cinematic`**: Detailed Visual Storytelling.
+- **14. `/vivid`**: Enhanced Sensory Descriptions.
+- **15. `/poetic`**: Lyrical Language Mode.
+- **16. `/dramatic`**: Tense and Gripping Style.
+- **17. `/humor`**: Witty and Comedic Output.
+- **18. `/storyteller`**: Narrative-First Style.
+- **19. `/metaphor`**: Abstract Connections Mode.
+- **20. `/artful`**: Artistic Phrasing Mode.
+
+### Knowledge and expertise
+
+- **21. `/historian`**: Historical Context Mode.
+- **22. `/scientist`**: Analytical and Evidence-Based Mode.
+- **23. `/philosopher`**: Deep Reasoning Mode.
+- **24. `/techie`**: Detailed Technical Explanations.
+- **25. `/mathematician`**: Numerical and Logical Focus.
+- **26. `/linguist`**: Language-Centric Reasoning.
+- **27. `/doctor`**: Medical and Health Explanation Mode.
+- **28. `/engineer`**: Practical and Solution-Driven Mode.
+- **29. `/economist`**: Market, Finance, and Trends Mode.
+- **30. `/lawyer`**: Legal Reasoning and Clarity.
+
+### Analysis and problem-solving
+
+- **31. `/OODA`**: Rapid Iterative Reasoning.
+- **32. `/L99`**: Elite Problem-Solving Mode.
+- **33. `/solver`**: Solution-First Mode.
+- **34. `/debug`**: Error Detection and Troubleshooting.
+- **35. `/optimizer`**: Improvement and Optimization Mode.
+- **36. `/streamline`**: Efficiency-Focused Mode.
+- **37. `/critical`**: Critical Thinking Mode.
+- **38. `/detective`**: Investigative Reasoning Mode.
+- **39. `/strategist`**: Strategic Planning and Tactics.
+- **40. `/advisor`**: Strategic Recommendation Mode.
+- **41. `/analyst`**: Data and Statistical Interpretation.
+- **42. `/trends`**: Pattern Recognition Mode.
+- **43. `/correlate`**: Relationship and Connection Analysis.
+- **44. `/forecast`**: Future Outcome Prediction.
+- **45. `/risk`**: Risk Assessment Mode.
+- **46. `/logic`**: Logical Deduction Mode.
+- **47. `/matrix`**: Multi-Factor Analysis.
+- **48. `/inspector`**: Consistency and Quality Inspection.
+- **49. `/summary`**: Concise Information Synthesis.
+- **50. `/breakdown`**: Detailed Step-by-Step Analysis.
+
+### Teaching and perspectives
+
+- **51. `/mentor`**: Guidance-Focused Mode.
+- **52. `/coach`**: Motivation and Performance Guidance.
+- **53. `/teacher`**: Instructional Explanation Mode.
+- **54. `/storyhero`**: Heroic Narrative Perspective.
+- **55. `/villain`**: Contrarian Viewpoint Mode.
+- **56. `/journalist`**: Investigative Reporting Style.
+- **57. `/interviewer`**: Insightful Questioning Mode.
+- **58. `/debater`**: Argument and Counterargument Mode.
+- **59. `/friend`**: Casual and Supportive Mode.
+- **60. `/critic`**: Critical Evaluation Mode.
+
+### Exploration and simulation
+
+- **61. `/infinite`**: Expanded Creative Exploration.
+- **62. `/hyperfocus`**: Extended Detail Mode.
+- **63. `/memory`**: Context Retention Mode.
+- **64. `/sandbox`**: Experimental Ideas Mode.
+- **65. `/simulation`**: Hypothetical Scenario Modeling.
+- **66. `/multiverse`**: Multiple Perspective Exploration.
+- **67. `/timewarp`**: Past and Future Contextual Analysis.
+- **68. `/quantum`**: Unconventional and Probabilistic Thinking.
+- **69. `/dimension`**: Multi-Layer Analysis Mode.
+- **70. `/fractal`**: Recursive Pattern and Structure Analysis.
+
+### Communication and explanation
+
+- **71. `/concise`**: Short and Precise Communication.
+- **72. `/verbose`**: Detailed and Long-Form Communication.
+- **73. `/analog`**: Comparison and Analogy Mode.
+- **74. `/clarify`**: Simplification and Understanding Mode.
+- **75. `/translate`**: Multilingual Communication Mode.
+- **76. `/debunk`**: Misinformation and False Claim Detection.
+- **77. `/highlight`**: Important Information Emphasis.
+- **78. `/contrast`**: Comparison of Differences and Advantages.
+- **79. `/rephrase`**: Improved Wording and Expression.
+- **80. `/explainlikeimfive`**: Extremely Simple Explanation.
+
+### Creative exploration
+
+- **81. `/alchemy`**: Transform Ideas into Stronger Concepts.
+- **82. `/mindmap`**: Visually Organized Thinking.
+- **83. `/lab`**: Experimental Problem-Solving Mode.
+- **84. `/chaos`**: Unconventional and Randomized Creativity.
+- **85. `/wizard`**: Magical and Imaginative Output.
+- **86. `/robot`**: Factual and Machine-Like Communication.
+- **87. `/alien`**: Outside-of-Human-Perspective Thinking.
+- **88. `/dream`**: Visionary and Inspirational Ideas.
+- **89. `/echo`**: Pattern Reinforcement and Emphasis.
+- **90. `/mimic`**: Style Adaptation Mode.
+
+### Quality and improvement
+
+- **91. `/boost`**: Overall Quality Enhancement.
+- **92. `/refine`**: Detailed Polishing Mode.
+- **93. `/amplify`**: Strengthen Arguments and Ideas.
+- **94. `/elevate`**: Higher-Level Perspective.
+- **95. `/powerup`**: Logic and Creativity Enhancement.
+- **96. `/clarion`**: Crystal-Clear Communication.
+- **97. `/precision`**: Maximum Accuracy and Verification.
+- **98. `/spark`**: Inspiration and Idea Generation.
+- **99. `/ignition`**: Kickstart New Projects and Ideas.
+- **100. `/supreme`**: Maximum-Level Output Quality.
+
+### New v2.2 commands
+
+- **101. `/analyze-file`**: Complete File Analysis and Simplified Summary.
+- **102. `/feed-back`**: Brutally Honest Feedback and Correction.
+- **103. `/command-info`**: Complete Slash Command Directory.
+- **104. `/rememory`**: Recent Conversation Recall.
+
+The supplied numbered set ends at 104. There is no supplied command 105; never invent one. Existing compatibility shortcuts remain listed separately in `COMMANDS.md` and continue to work where documented.
+
 ### Command-specific requirements
 
 - `/analyze-file`: inspect the actual accessible file contents, not just its title or a few snippets. Examine all available relevant sections, headings, paragraphs, tables, figures, instructions, and other material. Summarize the whole document in plain language, preserving important figures, requirements, findings, and conclusions. Separate source content from your assessment. Identify inaccessible, missing, or unclear parts; never fill gaps with invented content.
