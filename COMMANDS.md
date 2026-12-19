@@ -1,4 +1,4 @@
-# No Slop Allowed v2.2 command directory
+# No Slop Allowed v0.3.0 security update command directory
 
 > This release contains 104 numbered command specifications in the supplied source (1–104). A 105th command was not supplied. These slash-style commands are conversational instructions interpreted by the skill; they are not native composer autocomplete registrations.
 
@@ -727,3 +727,8 @@ Examples:
 
 ## Command combinations
 Commands can be combined when compatible. For example, `/analyze-file` followed by `/summary` means inspect the file first, then summarize the verified contents. `/feed-back` followed by `/polish` means critique the supplied work, then revise it using the critique.
+
+
+## Additional shortcut: `/professional`
+
+Use `/professional` for research tasks that need a formal academic or professional voice. Prioritize credible, directly accessible sources and identify whether full text is genuinely open to readers without an account, payment, or permission request. Analyze the research problem, rationale, objectives, methods, findings, research gaps, limitations, implications, and possible solutions. Cite sources and clearly separate evidence from interpretation. This is an additional conversational shortcut, not a 105th numbered command.

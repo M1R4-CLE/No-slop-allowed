@@ -16,9 +16,6 @@ const BANNED = [
   'in conclusion', 'overall', 'in summary', 'experts say', 'studies show'
 ];
 
-// These patterns are intentionally limited to constructions that regex can
-// identify with reasonable precision. Context-dependent "rather than" and
-// "from ... to ..." phrases are left to the human review.
 const PATTERNS = [
   {
     name: 'binary contrast: not X, it is Y',
@@ -73,7 +70,6 @@ function findOccurrences(text, regex, label, type) {
 }
 
 function countSentences(text) {
-  // Avoid splitting at common abbreviations and decimal points.
   const protectedText = text
     .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, m => m.replace(/\./g, '\u0001'))
     .replace(/(\d)\.(\d)/g, '$1\u0001$2');
@@ -100,12 +96,13 @@ function repeatedWords(text) {
 }
 
 function lint(text) {
-  const findings = [];
+  if (typeof text !== 'string') {
+    throw new TypeError('lint(text) expects a string.');
+  }
 
+  const findings = [];
   for (const term of BANNED) {
     const escaped = escapeRegex(term);
-    // Suffix matching is limited to simple forms and only applies to
-    // single-word entries. Multiword phrases are checked as written.
     const suffix = /^[a-z]+$/i.test(term) ? '(?:s|es|ed|ing)?' : '';
     const regex = new RegExp(`\\b${escaped}${suffix}\\b`, 'giu');
     findings.push(...findOccurrences(text, regex, term, 'banned wording'));
@@ -116,18 +113,14 @@ function lint(text) {
   }
 
   findings.sort((a, b) => a.index - b.index);
-
   const repeated = repeatedWords(text);
-  const words = countWords(text);
-  const sentences = countSentences(text);
-  const paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).length : 0;
 
   return {
     summary: {
       characters: text.length,
-      words,
-      sentences,
-      paragraphs,
+      words: countWords(text),
+      sentences: countSentences(text),
+      paragraphs: text.trim() ? text.trim().split(/\n\s*\n/).length : 0,
       issueCount: findings.length,
       repeatedWordCount: repeated.length
     },
@@ -141,18 +134,34 @@ function lint(text) {
   };
 }
 
-const inputFile = process.argv[2];
-if (!inputFile) {
-  console.error('Usage: node tools/no-slop-linter.js path/to/draft.txt');
-  process.exit(2);
+function main(argv = process.argv.slice(2)) {
+  const inputFile = argv[0];
+  if (!inputFile) {
+    console.error('Usage: node tools/no-slop-linter.js path/to/draft.txt');
+    return 2;
+  }
+
+  const resolved = path.resolve(inputFile);
+  try {
+    const report = lint(fs.readFileSync(resolved, 'utf8'));
+    console.log(JSON.stringify({ file: resolved, ...report }, null, 2));
+    return report.summary.issueCount || report.summary.repeatedWordCount ? 1 : 0;
+  } catch (error) {
+    console.error(`Cannot read ${resolved}: ${error.message}`);
+    return 2;
+  }
 }
 
-const resolved = path.resolve(inputFile);
-try {
-  const report = lint(fs.readFileSync(resolved, 'utf8'));
-  console.log(JSON.stringify({ file: resolved, ...report }, null, 2));
-  process.exit(report.summary.issueCount || report.summary.repeatedWordCount ? 1 : 0);
-} catch (error) {
-  console.error(`Cannot read ${resolved}: ${error.message}`);
-  process.exit(2);
+if (require.main === module) {
+  process.exitCode = main();
 }
+
+module.exports = {
+  BANNED,
+  PATTERNS,
+  countSentences,
+  countWords,
+  repeatedWords,
+  lint,
+  main
+};

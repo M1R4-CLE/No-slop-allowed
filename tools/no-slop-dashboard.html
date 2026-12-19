@@ -35,7 +35,7 @@ button.danger{background:#45272d}
 <main class="wrap">
   <h1>No Slop Allowed</h1>
   <div class="sub">Version 2 local writing dashboard. Your text and voice samples stay in this browser.</div>
-  <div class="notice">Checks run locally in this page. Voice samples are saved in this browser profile using localStorage. They are not synced to ChatGPT or uploaded. Export a backup if you want to keep them.</div>
+  <div class="notice">Checks run locally in this page. Voice samples are saved in this browser profile using localStorage. They are not synced to ChatGPT or uploaded by this dashboard. Local storage is not encrypted. <strong>Do not save sensitive information</strong>, including passwords, tokens, government IDs, financial or medical details, confidential documents, or private messages. Use short, non-sensitive samples you own or have permission to use. Exported backups are separate files and must be deleted separately.</div>
 
   <div class="grid">
     <section>
@@ -69,6 +69,7 @@ button.danger{background:#45272d}
         <div style="margin-top:12px">
           <button id="export" type="button">Export voice library</button>
           <button id="import" type="button">Import backup</button>
+          <button id="deleteAll" class="danger" type="button">Delete all samples</button>
           <input id="importFile" type="file" accept="application/json,.json" hidden>
         </div>
         <div id="storageStatus" class="muted small" role="status" style="margin-top:8px"></div>
@@ -237,6 +238,18 @@ function saveSamples(samples) {
     $('storageStatus').textContent = 'Browser storage is unavailable or full. Export your samples or free storage space.';
   }
 }
+function deleteAllSamples() {
+  if (!confirm('Delete every saved voice sample from this browser profile? Exported backup files will not be deleted.')) return;
+  try {
+    localStorage.removeItem(KEY);
+    $('storageStatus').textContent = 'All saved voice samples were deleted from this browser profile.';
+    renderSamples();
+  } catch {
+    $('storageStatus').textContent = 'Could not clear browser storage. Clear this site storage in your browser settings.';
+  }
+}
+$('deleteAll').addEventListener('click', deleteAllSamples);
+
 function renderSamples() {
   const samples = loadSamples();
   $('sampleList').innerHTML = samples.length
@@ -275,24 +288,26 @@ $('export').addEventListener('click', () => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 $('import').addEventListener('click', () => $('importFile').click());
+function validateImport(data) {
+  const samples = Array.isArray(data) ? data :
+    (data && data.format === 'no-slop-voice-library-v2' ? data.samples : null);
+  if (!Array.isArray(samples) || samples.length > 5) throw new Error('Expected a valid backup containing no more than five samples.');
+  return samples.map((item,index) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Sample ' + (index + 1) + ' must be an object.');
+    if (typeof item.text !== 'string' || !item.text.trim() || item.text.length > 5000) throw new Error('Sample ' + (index + 1) + ' text must contain 1 to 5,000 characters.');
+    if (item.name !== undefined && (typeof item.name !== 'string' || item.name.length > 80)) throw new Error('Sample ' + (index + 1) + ' label must be 80 characters or fewer.');
+    if (item.createdAt !== undefined && (typeof item.createdAt !== 'string' || Number.isNaN(Date.parse(item.createdAt)))) throw new Error('Sample ' + (index + 1) + ' has an invalid creation date.');
+    return {name:(item.name || ('Sample ' + (index + 1))).trim() || ('Sample ' + (index + 1)),text:item.text,createdAt:item.createdAt || new Date().toISOString()};
+  });
+}
 $('importFile').addEventListener('change', async event => {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   try {
+    if (file.size > 256 * 1024) throw new Error('Backup file exceeds the 256 KB size limit.');
     const data = JSON.parse(await file.text());
-    const samples = Array.isArray(data) ? data : data.samples;
-    if (!Array.isArray(samples) || samples.length > 5 ||
-        samples.some(item => !item || typeof item.text !== 'string' ||
-          (item.name !== undefined && typeof item.name !== 'string'))) {
-      throw new Error('Invalid backup. It must contain no more than five samples with text fields.');
-    }
-    const clean = samples.map((item,index) => ({
-      name: item.name || `Sample ${index + 1}`,
-      text: item.text,
-      ...(typeof item.createdAt === 'string' ? {createdAt:item.createdAt} : {})
-    }));
-    saveSamples(clean);
-    if (storageAvailable) alert('Voice library imported.');
+    saveSamples(validateImport(data));
+    if (storageAvailable) alert('Voice library imported and validated.');
   } catch (error) {
     alert('Import failed: ' + error.message);
   } finally {
