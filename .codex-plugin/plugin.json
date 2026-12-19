@@ -1,6 +1,8 @@
 {
   "interface": {
-    "capabilities": ["Chat"],
+    "capabilities": [
+      "Chat"
+    ],
     "category": "Education & Research",
     "defaultPrompt": [
       "Help me write something. Start with the three-question pre-draft check.",
@@ -9,13 +11,29 @@
     ],
     "developerName": "Mira",
     "displayName": "No Slop Allowed",
-    "longDescription": "A personal writing assistant with a mandatory pre-draft check, strict vocabulary and phrasing restrictions, whole-draft review, and a local companion dashboard. The dashboard includes regex-based checks and a browser-local voice-sample library.",
-    "shortDescription": "Plain, natural writing checks"
+    "longDescription": "A writing, editing, analysis, and learning assistant with numbered conversational command modes, candid feedback, thorough file analysis, cautious conversation recall, strict writing rules, and local companion tools.",
+    "shortDescription": "Writing, analysis, and command modes"
   },
   "name": "no-slop-allowed",
-  "version": "0.2.0",
-  "description": "A personal writing assistant with a mandatory pre-draft check, strict style rules, regex-based text checks, and a local voice-sample dashboard.",
-  "author": {"name": "Mira", "email": "m1wrkldacc@gmail.com"},
-  "keywords": ["writing", "editing", "humanize", "style", "document analysis", "proofreading", "regex linter", "voice samples", "writing dashboard"],
+  "version": "0.2.2",
+  "description": "A personal writing and analysis assistant with 104 numbered conversational command modes, candid feedback, file analysis, conversation recall, strict writing rules, and local companion tools.",
+  "author": {
+    "name": "Mira",
+    "email": "m1wrkldacc@gmail.com"
+  },
+  "keywords": [
+    "writing",
+    "editing",
+    "humanize",
+    "style",
+    "document analysis",
+    "file analysis",
+    "feedback",
+    "conversation recall",
+    "proofreading",
+    "problem solving",
+    "slash commands",
+    "writing dashboard"
+  ],
   "skills": "./skills"
 }
