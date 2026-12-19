@@ -536,3 +536,5 @@ npm run test:ci
 The test suite checks linter counts, banned-phrase and pattern detection, repeated-word reporting, CLI exit codes, and the numbered command directory. GitHub Actions runs syntax checks and tests on Node.js 20 and 22.
 
 **Implementation note:** The numbered slash-style commands are conversational workflows defined in the AI skill. They are not native slash-command registrations or separate executable handlers. The local JavaScript linter and browser dashboard are standalone companion tools.
+
+See [RELEASE-READINESS.md](RELEASE-READINESS.md) for the current implementation, testing, and documentation review status.
