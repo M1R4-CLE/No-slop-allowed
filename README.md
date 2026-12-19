@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
- <img alt="Version" src="https://img.shields.io/badge/version-2.2-blue">
+ <img alt="Version" src="https://img.shields.io/badge/version-0.3.0--security-preview-blue">
  <img alt="Purpose" src="https://img.shields.io/badge/purpose-writing%20%26%20analysis-purple">
  <img alt="Platforms" src="https://img.shields.io/badge/AI%20platforms-multi--platform-brightgreen">
 </p>
@@ -32,6 +32,7 @@ It is designed for students, researchers, professionals, developers, and anyone 
 - [Companion tools](#companion-tools)
 - [Limitations and transparency](#limitations-and-transparency)
 - [Repository structure](#repository-structure)
+- [Privacy and security](#privacy-and-security)
 - [Contributing](#contributing)
 
 ## What it does
@@ -143,7 +144,7 @@ Use simple words, no slang, and do not change my meaning.
 
 ## Slash-style commands
 
-No Slop Allowed v2.2 includes **104 numbered command specifications**, listed below. The complete behavior, instructions, and examples for each command are in [COMMANDS.md](COMMANDS.md).
+The current command set includes **104 numbered command specifications**, listed below. The complete behavior, instructions, and examples for each command are in [COMMANDS.md](COMMANDS.md).
 
 > **Count clarification:** The supplied command material contains commands numbered 1–104. It does not include a separate command 105, so this README does not invent one. These are conversational shortcuts interpreted by the skill, not native slash-command autocomplete entries.
 
@@ -492,6 +493,12 @@ No-slop-allowed/
 ```
 
 The exact files available depend on the release you download. Only list or advertise files that are actually present in the repository or release archive.
+
+## Privacy and security
+
+The local dashboard stores voice samples in browser localStorage. This storage is not encrypted and is not synced by the dashboard. **Do not save sensitive information** in voice samples. Use the dashboard's delete-all control to clear samples from the current browser profile. Exported backups must be deleted separately.
+
+Read the [Privacy Policy](PRIVACY.md), [Security Policy](SECURITY.md), [Security Incident Response Procedure](SECURITY-INCIDENT-RESPONSE.md), [Copyright Notice](COPYRIGHT.md), and [Third-Party Notices](THIRD-PARTY-NOTICES.md). The repository uses the MIT License.
 
 ## Contributing
 
