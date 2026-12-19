@@ -1,6 +1,6 @@
 # No Slop Allowed
 <p align="center">
-<img src="image/No-Slop-Allowed%20v2.1.png" alt="No Slop Allowed visual banner" width="100%">
+<img src="image/No-Slop-Allowed%20v2.2.png" alt="No Slop Allowed visual banner" width="100%">
 </p>
 
 <p align="center">Write naturally. Think clearly. Keep your own voice.</p>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
- <img alt="Version" src="https://img.shields.io/badge/version-2.1-blue">
+ <img alt="Version" src="https://img.shields.io/badge/version-2.2-blue">
  <img alt="Purpose" src="https://img.shields.io/badge/purpose-writing%20%26%20analysis-purple">
  <img alt="Platforms" src="https://img.shields.io/badge/AI%20platforms-multi--platform-brightgreen">
 </p>
@@ -26,6 +26,7 @@ It is designed for students, researchers, professionals, developers, and anyone 
 - [Getting started](#getting-started)
 - [Writing preferences](#writing-preferences)
 - [Slash-style commands](#slash-style-commands)
+- [Complete command directory](COMMANDS.md)
 - [Examples](#examples)
 - [Install on different AI platforms](#install-on-different-ai-platforms)
 - [Companion tools](#companion-tools)
@@ -142,7 +143,7 @@ Use simple words, no slang, and do not change my meaning.
 
 ## Slash-style commands
 
-Commands are conversational shortcuts defined by the assistant's instructions. Type the command and then describe what you want the assistant to do. They are not native slash-command features unless a platform-specific integration implements them.
+Commands are conversational shortcuts defined by the assistant's instructions. Type the command and then describe what you want the assistant to do. They are not native slash-command features unless a platform-specific integration implements them. The v2.2 release documents 104 numbered command specifications (1–104); no 105th command was supplied. See the complete [COMMANDS.md](COMMANDS.md) directory.
 
 ### Writing and editing
 | Command | Description |
@@ -165,7 +166,9 @@ Commands are conversational shortcuts defined by the assistant's instructions. T
 | Command | Description |
 | --- | --- |
 | /analyze | Analyze a topic, pasted text, or available file. |
-| /analyze-file | Summarize and examine an uploaded document. |
+| /analyze-file | Analyze the accessible file contents, including sections, tables, requirements, findings, and conclusions. |
+| /feed-back | Give direct, evidence-based feedback and corrections. |
+| /rememory | Retrieve and continue an earlier topic from accessible conversation history or memory. |
 | /fact-check | Check factual claims against available evidence. |
 | /verify | Check facts, calculations, and reasoning. |
 | /key-points | Extract the most important information. |
@@ -205,7 +208,9 @@ Commands are conversational shortcuts defined by the assistant's instructions. T
 | /preset2 | One short paragraph, casual tone, light slang. |
 | /preset3 | Ask the writing preference questions. |
 | /custom | Set custom writing preferences. |
-| /command-info | Show the command directory and examples. |
+| /command-info | Show the documented command directory and examples. |
+
+The complete numbered command specifications and retained compatibility shortcuts are documented in [COMMANDS.md](COMMANDS.md).
 
 > **Note:** These are prompt-based shortcuts interpreted by the AI assistant. They do not automatically become native slash-command autocomplete entries in every platform.
 
