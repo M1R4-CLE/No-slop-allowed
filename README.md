@@ -1,4 +1,4 @@
-No Slop Allowed
+# No Slop Allowed
 <p align="center">
 <img src="image/No-Slop-Allowed%20v2.1.png" alt="No Slop Allowed visual banner" width="100%">
 </p>Write naturally. Think clearly. Keep your own voice.
