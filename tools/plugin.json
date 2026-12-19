@@ -1,16 +1,17 @@
-
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "no-slop-allowed",
-  "version": "0.2.1",
-  "description": "A writing assistant that follows strict writing rules, checks drafts for AI-sounding language, analyzes documents, and gives direct feedback.",
+  "version": "0.2.2",
+  "description": "No Slop Allowed v2.2: writing, editing, analysis, 104 numbered conversational command modes, and local companion tools.",
   "author": {
     "name": "Mira"
   },
   "extensions": {
     "com.openai": {
       "interface": {
-        "capabilities": ["Chat"],
+        "capabilities": [
+          "Chat"
+        ],
         "category": "Education & Research",
         "defaultPrompt": [
           "Help me write something. Start with the three-question pre-draft check.",
