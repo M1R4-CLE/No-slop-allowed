@@ -1,11 +1,11 @@
+
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "no-slop-allowed",
-  "version": "0.2.0",
-  "description": "A personal writing assistant with a mandatory pre-draft check, strict style rules, regex-based text checks, and a local voice-sample dashboard.",
+  "version": "0.3.0",
+  "description": "A writing assistant that follows strict writing rules, checks drafts for AI-sounding language, analyzes documents, and gives direct feedback.",
   "author": {
-    "name": "Mira",
-    "email": "m1wrkldacc@gmail.com"
+    "name": "Mira"
   },
   "extensions": {
     "com.openai": {
@@ -14,18 +14,31 @@
         "category": "Education & Research",
         "defaultPrompt": [
           "Help me write something. Start with the three-question pre-draft check.",
-          "Use /clean to strip AI-sounding language from this text.",
-          "Analyze this document and follow No Slop Allowed's writing rules."
+          "Use /clean to remove AI-sounding language from this text.",
+          "Use /humanize to rewrite this text in a natural, human style.",
+          "Use /analyze-file to summarize and explain an uploaded document.",
+          "Use /feedback to give direct, honest feedback and correct my mistakes.",
+          "Use /command-info to list all available commands and examples."
         ],
         "developerName": "Mira",
         "displayName": "No Slop Allowed",
-        "longDescription": "A personal writing assistant with a mandatory pre-draft check, strict vocabulary and phrasing restrictions, whole-draft review, and a local companion dashboard. The dashboard includes regex-based checks and a browser-local voice-sample library.",
-        "shortDescription": "Plain, natural writing checks"
+        "longDescription": "A practical writing assistant with a mandatory pre-draft check, strict vocabulary and phrasing restrictions, document analysis, direct feedback, and whole-draft quality reviews. Includes a local browser dashboard and Node.js linter for additional text checks.",
+        "shortDescription": "Direct writing and AI-style checks"
       }
     }
   },
   "keywords": [
-    "writing", "editing", "humanize", "style", "document analysis", "proofreading", "regex linter", "voice samples", "writing dashboard"
+    "writing",
+    "editing",
+    "humanize",
+    "proofreading",
+    "document analysis",
+    "direct feedback",
+    "writing rules",
+    "AI-style detection",
+    "regex linter",
+    "voice samples",
+    "writing dashboard"
   ],
   "skills": "./skills"
 }
