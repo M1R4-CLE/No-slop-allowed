@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
- <img alt="Version" src="https://img.shields.io/badge/version-0.3.0-blue">
+ <img alt="Version" src="https://img.shields.io/badge/version-2.1-blue">
  <img alt="Purpose" src="https://img.shields.io/badge/purpose-writing%20%26%20analysis-purple">
  <img alt="Platforms" src="https://img.shields.io/badge/AI%20platforms-multi--platform-brightgreen">
 </p>

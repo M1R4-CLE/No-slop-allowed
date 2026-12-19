@@ -2,7 +2,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "no-slop-allowed",
-  "version": "0.3.0",
+  "version": "0.2.1",
   "description": "A writing assistant that follows strict writing rules, checks drafts for AI-sounding language, analyzes documents, and gives direct feedback.",
   "author": {
     "name": "Mira"
