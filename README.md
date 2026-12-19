@@ -422,7 +422,7 @@ You can contribute by:
 5. Sharing examples that demonstrate a clear improvement.
 
 When submitting an issue, include the expected behavior, actual behavior, and a short example where possible. Do not include private documents or personal information.
-⭐ Final note
+## Final note
 
 No Slop Allowed is built around a simple standard:
 
