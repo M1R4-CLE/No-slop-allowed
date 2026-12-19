@@ -1,0 +1,14 @@
+{
+  "name": "no-slop-allowed",
+  "version": "0.2.2",
+  "private": true,
+  "description": "Local tests for the No Slop Allowed companion linter.",
+  "scripts": {
+    "lint": "node --check tools/no-slop-linter.js && node --check test/no-slop-linter.test.js",
+    "test": "node --test",
+    "test:ci": "npm run lint && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
