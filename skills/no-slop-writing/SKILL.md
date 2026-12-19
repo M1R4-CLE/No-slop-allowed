@@ -21,7 +21,7 @@ Wait for the user's answer. If they answer only some questions, ask only for the
 
 If the user explicitly selects a preset or invokes it by name/number, accept it as answering the pre-check:
 
-- **Preset 1:** 1–2 sentences; plain human casual; zero slang. Still ask the goal/angle question if the prompt does not make the direction obvious; otherwise state the assumed angle and let the user correct it before drafting.
+- **Preset 1:** 1–2 sentences; plain human casual; zero slang. If the direction is obvious, state the assumed angle and wait for the user to confirm or correct it before drafting.
 - **Preset 2:** 1 short paragraph; casual with a tiny touch of natural slang; punchy/direct. Ask for the goal/angle if it is genuinely ambiguous.
 - **Preset 3 / Custom:** run all three pre-draft questions and wait.
 
