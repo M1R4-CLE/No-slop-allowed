@@ -29,7 +29,7 @@ test('counts words and sentences', () => {
 
 test('counts paragraphs and characters in the report', () => {
   const report = lint('A clear sentence.\n\nAnother clear sentence.');
-  assert.equal(report.summary.characters, 44);
+  assert.equal(report.summary.characters, 42);
   assert.equal(report.summary.paragraphs, 2);
   assert.equal(report.summary.sentences, 2);
 });
@@ -95,4 +95,19 @@ test('CLI returns 2 when the input file is missing', () => {
   });
   assert.equal(result.status, 2);
   assert.match(result.stderr, /Cannot read/);
+});
+
+test('the command catalog contains exactly 104 numbered entries with correct key names', () => {
+  const catalog = fs.readFileSync(path.resolve(__dirname, '../COMMANDS.md'), 'utf8');
+  const numberedHeadings = catalog.match(/^### \\*\\*\\d+\\./gm) || [];
+  assert.equal(numberedHeadings.length, 104);
+  assert.match(catalog, /^### \\*\\*8\\. \\*\\*`\\/focus`/m);
+  assert.match(catalog, /^### \\*\\*102\\. \\*\\*`\\/feed-back`/m);
+  assert.match(catalog, /^### \\*\\*104\\. \\*\\*`\\/rememory`/m);
+});
+
+test('the command catalog keeps /feedback as a compatibility alias, not a numbered command', () => {
+  const catalog = fs.readFileSync(path.resolve(__dirname, '../COMMANDS.md'), 'utf8');
+  assert.match(catalog, /\\| `\\/feedback` \\| Compatibility alias for `\\/feed-back`/);
+  assert.doesNotMatch(catalog, /^### \\*\\*\\d+\\. \\*\\*`\\/feedback`/m);
 });
