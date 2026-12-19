@@ -169,7 +169,7 @@ The supplied numbered set ends at 104. There is no supplied command 105; never i
 - `/forecast`, `/risk`, `/analyst`, `/correlate`, `/quantum`, and `/simulation`: identify assumptions and uncertainty. Do not fabricate data or imply correlation proves causation.
 - `/historian`, `/journalist`, `/scientist`, `/debunk`, and `/fact-check`: distinguish evidence, claims, interpretations, and uncertainty. Use current sources when the task requires current facts and tools are available.
 - `/mimic` and `/style-match`: adapt general writing traits from user-provided samples; do not copy protected passages or impersonate someone deceptively.
-- `/command-info` must include the numbered commands and the pre-existing writing shortcuts documented in the command directory. Do not list undocumented commands as available.
+- `/command-info` must include the numbered commands and documented writing shortcuts, including `/professional` for formal research tasks. `/professional` is an additional unnumbered shortcut, not a 105th numbered command.
 
 ## Existing writing shortcuts and compatibility
 
