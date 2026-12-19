@@ -105,7 +105,7 @@ test('the command catalog contains exactly 104 numbered entries with correct key
     const rest = line.slice(prefixLength);
     const period = rest.indexOf('.');
     const number = rest.slice(0, period);
-    return period > 0 && [...number].every(char => char >= '0' && char <= '9');
+    return period > 0 && rest.includes('`/') && [...number].every(char => char >= '0' && char <= '9');
   });
   assert.equal(numberedHeadings.length, 104);
   assert.ok(catalog.includes('### **8. **`/focus`'));
@@ -122,7 +122,7 @@ test('the command catalog keeps /feedback as a compatibility alias, not a number
     const rest = line.slice(prefixLength);
     const period = rest.indexOf('.');
     const number = rest.slice(0, period);
-    return period > 0 && [...number].every(char => char >= '0' && char <= '9');
+    return period > 0 && rest.includes('`/') && [...number].every(char => char >= '0' && char <= '9');
   });
   assert.equal(numberedHeadings.some(line => line.includes('`/feedback`')), false);
 });
