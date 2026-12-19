@@ -50,3 +50,10 @@ This runs JavaScript syntax checks and the dependency-free Node.js test suite. G
 - The linter does not rewrite text.
 - The dashboard and linter are companion utilities, not native slash-command handlers.
 - The slash-style commands are interpreted through the AI skill instructions in `skills/no-slop-writing/SKILL.md`.
+
+
+## Privacy and sample handling
+
+Voice samples are stored in browser localStorage on the current device and browser profile. This storage is not encrypted. Do not save passwords, tokens, government IDs, financial or medical details, confidential documents, or private messages. The dashboard includes a Delete all samples control. Exported JSON backups are separate files and must be deleted separately.
+
+See the repository's PRIVACY.md and SECURITY-INCIDENT-RESPONSE.md for the policy and response procedure.
