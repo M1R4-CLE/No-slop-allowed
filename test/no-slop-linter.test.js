@@ -130,3 +130,22 @@ test('plugin manifests and package metadata use one consistent version', () => {
   assert.equal(codexManifest.version, rootManifest.version);
   assert.equal(packageMetadata.version, rootManifest.version);
 });
+
+test('the skill bundles the same command reference as the repository root', () => {
+  const rootCatalog = fs.readFileSync(path.resolve(__dirname, '../COMMANDS.md'), 'utf8');
+  const skillCatalog = fs.readFileSync(
+    path.resolve(__dirname, '../skills/no-slop-writing/COMMANDS.md'),
+    'utf8'
+  );
+  const skill = fs.readFileSync(
+    path.resolve(__dirname, '../skills/no-slop-writing/SKILL.md'),
+    'utf8'
+  );
+  const manifest = JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, '../plugin.json'), 'utf8')
+  );
+
+  assert.equal(skillCatalog, rootCatalog);
+  assert.match(skill, /companion `COMMANDS.md` file in this skill folder/);
+  assert.equal(manifest.skills, './skills');
+});
