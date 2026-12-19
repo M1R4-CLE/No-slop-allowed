@@ -100,24 +100,26 @@ test('CLI returns 2 when the input file is missing', () => {
 test('the command catalog contains exactly 104 numbered entries with correct key names', () => {
   const catalog = fs.readFileSync(path.resolve(__dirname, '../COMMANDS.md'), 'utf8');
   const numberedHeadings = catalog.split(String.fromCharCode(10)).filter(line => {
-    if (!line.startsWith('### **')) return false;
-    const rest = line.slice(6);
+    const prefixLength = line.startsWith('### **') ? 6 : line.startsWith('## **') ? 5 : 0;
+    if (!prefixLength) return false;
+    const rest = line.slice(prefixLength);
     const period = rest.indexOf('.');
     const number = rest.slice(0, period);
     return period > 0 && [...number].every(char => char >= '0' && char <= '9');
   });
   assert.equal(numberedHeadings.length, 104);
   assert.ok(catalog.includes('### **8. **`/focus`'));
-  assert.ok(catalog.includes('### **102. **`/feed-back`'));
-  assert.ok(catalog.includes('### **104. **`/rememory`'));
+  assert.ok(catalog.includes('## **102. `/feed-back`'));
+  assert.ok(catalog.includes('## **104. `/rememory`'));
 });
 
 test('the command catalog keeps /feedback as a compatibility alias, not a numbered command', () => {
   const catalog = fs.readFileSync(path.resolve(__dirname, '../COMMANDS.md'), 'utf8');
   assert.ok(catalog.includes('| `/feedback` | Compatibility alias for `/feed-back`'));
   const numberedHeadings = catalog.split(String.fromCharCode(10)).filter(line => {
-    if (!line.startsWith('### **')) return false;
-    const rest = line.slice(6);
+    const prefixLength = line.startsWith('### **') ? 6 : line.startsWith('## **') ? 5 : 0;
+    if (!prefixLength) return false;
+    const rest = line.slice(prefixLength);
     const period = rest.indexOf('.');
     const number = rest.slice(0, period);
     return period > 0 && [...number].every(char => char >= '0' && char <= '9');
